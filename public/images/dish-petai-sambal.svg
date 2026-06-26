@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F3E9D2"/>
+      <stop offset="100%" stop-color="#ede0c4"/>
+    </linearGradient>
+    <radialGradient id="sambal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d44030"/>
+      <stop offset="100%" stop-color="#8B2010"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <!-- Plate -->
+  <ellipse cx="400" cy="315" rx="220" ry="170" fill="#f0e8d8" opacity="0.9"/>
+  <ellipse cx="400" cy="310" rx="200" ry="150" fill="#ece0cc" opacity="0.8"/>
+  <!-- Sambal base -->
+  <ellipse cx="400" cy="305" rx="175" ry="128" fill="url(#sambal)" opacity="0.75"/>
+  <!-- Prawns -->
+  <path d="M 360 280 Q 390 260 420 280 Q 410 300 380 305 Z" fill="#e87858" opacity="0.8"/>
+  <path d="M 330 310 Q 355 288 385 308 Q 375 330 345 332 Z" fill="#e87858" opacity="0.75"/>
+  <path d="M 415 308 Q 440 286 470 306 Q 458 328 428 330 Z" fill="#e87858" opacity="0.8"/>
+  <!-- Petai beans -->
+  <ellipse cx="355" cy="330" rx="12" ry="18" fill="#6B8a30" opacity="0.8" transform="rotate(-10 355 330)"/>
+  <ellipse cx="390" cy="340" rx="11" ry="17" fill="#5a7828" opacity="0.75" transform="rotate(5 390 340)"/>
+  <ellipse cx="425" cy="328" rx="12" ry="18" fill="#6B8a30" opacity="0.8" transform="rotate(15 425 328)"/>
+  <ellipse cx="460" cy="340" rx="11" ry="17" fill="#5a7828" opacity="0.75" transform="rotate(-5 460 340)"/>
+  <!-- Label -->
+  <text x="400" y="510" font-family="Georgia, serif" font-size="19" fill="#6B4226" text-anchor="middle" font-weight="600">Udang Petai Sambal</text>
+  <text x="400" y="538" font-family="Georgia, serif" font-size="13" fill="#C9974C" text-anchor="middle" opacity="0.6">[ Replace with dish photography ]</text>
+</svg>

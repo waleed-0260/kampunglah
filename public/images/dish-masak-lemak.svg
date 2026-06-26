@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="bowl" cx="42%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#e8c04a"/>
+      <stop offset="60%" stop-color="#C9974C"/>
+      <stop offset="100%" stop-color="#8B6320"/>
+    </radialGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F3E9D2"/>
+      <stop offset="100%" stop-color="#ede0c4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <!-- Banana leaf suggestion -->
+  <ellipse cx="400" cy="330" rx="340" ry="200" fill="#4A5D3A" opacity="0.12"/>
+  <!-- Bowl -->
+  <ellipse cx="400" cy="310" rx="200" ry="160" fill="#e8d5a0" opacity="0.8"/>
+  <ellipse cx="400" cy="295" rx="185" ry="145" fill="url(#bowl)" opacity="0.85"/>
+  <!-- Curry surface ripple -->
+  <ellipse cx="390" cy="285" rx="120" ry="90" fill="#f0c84a" opacity="0.3"/>
+  <!-- Beef pieces suggestion -->
+  <ellipse cx="360" cy="300" rx="25" ry="16" fill="#6B4226" opacity="0.6" transform="rotate(-15 360 300)"/>
+  <ellipse cx="430" cy="310" rx="22" ry="14" fill="#5a3618" opacity="0.5" transform="rotate(20 430 310)"/>
+  <ellipse cx="395" cy="330" rx="20" ry="13" fill="#6B4226" opacity="0.55" transform="rotate(-5 395 330)"/>
+  <!-- Chilli -->
+  <line x1="455" y1="268" x2="480" y2="248" stroke="#B5402C" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+  <line x1="350" y1="278" x2="326" y2="258" stroke="#B5402C" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+  <!-- Label -->
+  <text x="400" y="510" font-family="Georgia, serif" font-size="19" fill="#6B4226" text-anchor="middle" font-weight="600">Masak Lemak Cili Api Daging Salai</text>
+  <text x="400" y="538" font-family="Georgia, serif" font-size="13" fill="#C9974C" text-anchor="middle" opacity="0.6">[ Replace with dish photography ]</text>
+</svg>

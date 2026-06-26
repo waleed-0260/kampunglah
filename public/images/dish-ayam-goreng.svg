@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F3E9D2"/>
+      <stop offset="100%" stop-color="#ede0c4"/>
+    </linearGradient>
+    <radialGradient id="chicken" cx="45%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#e8a030"/>
+      <stop offset="50%" stop-color="#c4761a"/>
+      <stop offset="100%" stop-color="#8B4a0a"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <!-- Banana leaf plate -->
+  <ellipse cx="400" cy="320" rx="270" ry="180" fill="#4A5D3A" opacity="0.2"/>
+  <ellipse cx="400" cy="320" rx="250" ry="165" fill="#3d5030" opacity="0.15"/>
+  <!-- Chicken piece -->
+  <ellipse cx="390" cy="295" rx="140" ry="110" fill="url(#chicken)" opacity="0.9"/>
+  <ellipse cx="420" cy="330" rx="100" ry="80" fill="#c4761a" opacity="0.5"/>
+  <!-- Crispy texture lines -->
+  <path d="M 320 260 Q 360 245 400 255" stroke="#8B4a0a" stroke-width="2" fill="none" opacity="0.3"/>
+  <path d="M 290 285 Q 310 270 340 278" stroke="#8B4a0a" stroke-width="1.5" fill="none" opacity="0.3"/>
+  <path d="M 440 265 Q 470 255 490 270" stroke="#8B4a0a" stroke-width="1.5" fill="none" opacity="0.3"/>
+  <!-- Herb garnish -->
+  <ellipse cx="520" cy="340" rx="30" ry="18" fill="#4A5D3A" opacity="0.5" transform="rotate(-20 520 340)"/>
+  <ellipse cx="275" cy="350" rx="25" ry="15" fill="#4A5D3A" opacity="0.45" transform="rotate(15 275 350)"/>
+  <!-- Label -->
+  <text x="400" y="510" font-family="Georgia, serif" font-size="19" fill="#6B4226" text-anchor="middle" font-weight="600">Ayam Goreng Berempah</text>
+  <text x="400" y="538" font-family="Georgia, serif" font-size="13" fill="#C9974C" text-anchor="middle" opacity="0.6">[ Replace with dish photography ]</text>
+</svg>
