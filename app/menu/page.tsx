@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
+import { Plus, Minus } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Navbar } from "@/components/shared/Navbar";
@@ -9,6 +10,7 @@ import { Footer } from "@/components/shared/Footer";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { ScrollFadeIn } from "@/components/shared/ScrollFadeIn";
 import { menuItems, menuCategoryLabels } from "@/lib/data";
+import { useUIStore } from "@/lib/store";
 import type { MenuCategory } from "@/types";
 
 const categories = Object.keys(menuCategoryLabels) as MenuCategory[];
@@ -18,11 +20,20 @@ const itemVariants = {
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] as const },
+    transition: {
+      duration: 0.5,
+      delay: i * 0.06,
+      ease: [0.22, 1, 0.36, 1] as [number, number, number, number],
+    },
   }),
 };
 
 export default function MenuPage() {
+  const { cartItems, addToCart, updateQuantity } = useUIStore();
+
+  const getQty = (id: string) =>
+    cartItems.find((c) => c.id === id)?.quantity ?? 0;
+
   return (
     <>
       <Navbar />
@@ -39,8 +50,8 @@ export default function MenuPage() {
                 The Menu
               </h1>
               <p className="text-kampung-cream/65 text-base md:text-lg leading-relaxed max-w-xl mx-auto">
-                Everything here is made to share. Order generously — the
-                hidang table is meant to be full.
+                Everything here is made to share. Order generously — the hidang
+                table is meant to be full.
               </p>
             </ScrollFadeIn>
           </div>
@@ -77,35 +88,100 @@ export default function MenuPage() {
                         initial="hidden"
                         animate="visible"
                       >
-                        {items.map((item, i) => (
-                          <motion.article
-                            key={item.id}
-                            custom={i}
-                            variants={itemVariants}
-                            className="flex items-start justify-between gap-4 p-5 rounded-xl bg-white/70 border border-kampung-rattan/12 hover:border-kampung-rattan/30 transition-colors"
-                          >
-                            <div className="flex-1 min-w-0">
-                              <div className="flex items-start gap-2 mb-1.5 flex-wrap">
-                                <h3 className="font-display text-base font-semibold text-kampung-wood leading-snug">
-                                  {item.name}
-                                </h3>
-                                {item.isSignature && (
-                                  <Badge className="shrink-0 text-[10px] px-2 py-0.5 bg-kampung-rattan/15 text-kampung-rattan border-0 rounded-full">
-                                    Signature
-                                  </Badge>
-                                )}
+                        {items.map((item, i) => {
+                          const qty = getQty(item.id);
+                          return (
+                            <motion.article
+                              key={item.id}
+                              custom={i}
+                              variants={itemVariants}
+                              className="flex items-start gap-4 p-5 rounded-xl bg-white/70 border border-kampung-rattan/12 hover:border-kampung-rattan/25 transition-colors"
+                            >
+                              {/* Text */}
+                              <div className="flex-1 min-w-0">
+                                <div className="flex items-start gap-2 mb-1.5 flex-wrap">
+                                  <h3 className="font-display text-base font-semibold text-kampung-wood leading-snug">
+                                    {item.name}
+                                  </h3>
+                                  {item.isSignature && (
+                                    <Badge className="shrink-0 text-[10px] px-2 py-0.5 bg-kampung-rattan/15 text-kampung-rattan border-0 rounded-full">
+                                      Signature
+                                    </Badge>
+                                  )}
+                                </div>
+                                <p className="text-kampung-ink/55 text-xs leading-relaxed line-clamp-2">
+                                  {item.description}
+                                </p>
                               </div>
-                              <p className="text-kampung-ink/60 text-xs leading-relaxed line-clamp-3">
-                                {item.description}
-                              </p>
-                            </div>
-                            <div className="shrink-0 text-right">
-                              <span className="font-display text-base font-semibold text-kampung-wood">
-                                RM {item.price}
-                              </span>
-                            </div>
-                          </motion.article>
-                        ))}
+
+                              {/* Price + add-to-cart */}
+                              <div className="shrink-0 flex flex-col items-end gap-3">
+                                <span className="font-display text-base font-semibold text-kampung-wood tabular-nums">
+                                  RM {item.price}
+                                </span>
+
+                                <AnimatePresence mode="wait" initial={false}>
+                                  {qty === 0 ? (
+                                    /* Add button */
+                                    <motion.button
+                                      key="add"
+                                      onClick={() =>
+                                        addToCart({
+                                          id: item.id,
+                                          name: item.name,
+                                          price: item.price,
+                                        })
+                                      }
+                                      aria-label={`Add ${item.name} to order`}
+                                      initial={{ opacity: 0, scale: 0.85 }}
+                                      animate={{ opacity: 1, scale: 1 }}
+                                      exit={{ opacity: 0, scale: 0.85 }}
+                                      transition={{ duration: 0.18 }}
+                                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-kampung-wood text-kampung-cream text-xs font-medium hover:bg-kampung-rattan transition-colors"
+                                    >
+                                      <Plus size={13} strokeWidth={2.5} />
+                                      Add
+                                    </motion.button>
+                                  ) : (
+                                    /* Quantity stepper */
+                                    <motion.div
+                                      key="stepper"
+                                      initial={{ opacity: 0, scale: 0.85 }}
+                                      animate={{ opacity: 1, scale: 1 }}
+                                      exit={{ opacity: 0, scale: 0.85 }}
+                                      transition={{ duration: 0.18 }}
+                                      className="flex items-center gap-1.5"
+                                    >
+                                      <button
+                                        onClick={() => updateQuantity(item.id, -1)}
+                                        aria-label={`Remove one ${item.name}`}
+                                        className="w-7 h-7 rounded-full border border-kampung-rattan/35 flex items-center justify-center text-kampung-wood hover:bg-kampung-rattan/15 transition-colors"
+                                      >
+                                        <Minus size={12} strokeWidth={2.5} />
+                                      </button>
+                                      <span className="w-5 text-center font-semibold text-kampung-wood text-sm tabular-nums">
+                                        {qty}
+                                      </span>
+                                      <button
+                                        onClick={() =>
+                                          addToCart({
+                                            id: item.id,
+                                            name: item.name,
+                                            price: item.price,
+                                          })
+                                        }
+                                        aria-label={`Add one more ${item.name}`}
+                                        className="w-7 h-7 rounded-full bg-kampung-wood flex items-center justify-center text-kampung-cream hover:bg-kampung-rattan transition-colors"
+                                      >
+                                        <Plus size={12} strokeWidth={2.5} />
+                                      </button>
+                                    </motion.div>
+                                  )}
+                                </AnimatePresence>
+                              </div>
+                            </motion.article>
+                          );
+                        })}
                       </motion.div>
                     </AnimatePresence>
                   </TabsContent>
